@@ -10,9 +10,6 @@
 
 
 
-
-
-
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roll Credits — Portrait Card Print</title>
@@ -38,12 +35,13 @@ html,body{margin:0;padding:0;background:#d7d7d7;font-family:Arial,Helvetica,sans
 .back-title{position:absolute;z-index:2;top:.84in;left:.18in;right:.18in;text-align:center;color:#17131d;font-weight:950;text-transform:uppercase;font-size:12px;line-height:1.02;text-shadow:1px 1px 0 rgba(239,75,145,.85);max-height:.35in;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .release-label{position:absolute;z-index:2;top:1.22in;left:.18in;right:.18in;text-align:center;color:#17131d;font-weight:900;font-size:10px;letter-spacing:1.8px}
 .release-label:before,.release-label:after{content:"";display:inline-block;width:.25in;height:2px;background:#ef4b91;vertical-align:middle;margin:0 .06in}
-.years{position:absolute;z-index:2;top:1.40in;left:.18in;right:.18in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.018in;text-align:center;color:#17131d;font-weight:950;text-shadow:1px 1px 0 rgba(239,75,145,.75);line-height:1}
-.year{font-size:23px;letter-spacing:.5px}.years.count-4 .year{font-size:16px}.years.count-3 .year{font-size:18px}.years.count-2 .year{font-size:21px}
-.scan-label{position:absolute;z-index:2;top:2.16in;left:.18in;right:.18in;text-align:center;color:#17131d;font-weight:950;font-size:9px;letter-spacing:1.7px}
-.qr{position:absolute;z-index:3;width:1.05in;height:1.05in;left:.725in;top:2.30in;background:#fff;padding:.045in;border:2px solid #17131d;border-radius:.045in;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 rgba(239,75,145,.9)}
+/* Keep the release years in a fixed, centered area so every card has a balanced back. */
+.years{position:absolute;z-index:2;top:1.38in;left:.18in;right:.18in;height:.66in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.012in;text-align:center;color:#17131d;font-weight:950;text-shadow:1px 1px 0 rgba(239,75,145,.75);line-height:1}
+.year{font-size:32px;letter-spacing:.5px}.years.count-2 .year{font-size:24px}.years.count-3 .year{font-size:16px}.years.count-4 .year{font-size:12.5px}
+.scan-label{position:absolute;z-index:2;top:2.10in;left:.18in;right:.18in;text-align:center;color:#17131d;font-weight:950;font-size:9px;letter-spacing:1.7px}
+.qr{position:absolute;z-index:3;width:.90in;height:.90in;left:.80in;top:2.25in;background:#fff;padding:.035in;border:2px solid #17131d;border-radius:.045in;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 rgba(239,75,145,.9)}
 .qr canvas{display:block!important;width:100%!important;height:100%!important}.qr img{display:none!important}
-.scan-copy{position:absolute;z-index:2;left:.15in;right:.15in;bottom:.09in;text-align:center;font-size:6.1px;line-height:1.1;color:#17131d;font-weight:700}
+.scan-copy{position:absolute;z-index:3;left:.15in;right:.15in;bottom:.045in;text-align:center;font-size:5.2px;line-height:1.12;color:#17131d;font-weight:700}
 .card-placeholder{background:transparent;box-shadow:none}.card-placeholder:before{display:none}
 @media screen{.sheet{margin:14px auto;box-shadow:0 2px 16px rgba(0,0,0,.18)}}
 @media print{html,body{background:#fff}.controls{display:none!important}.sheet{box-shadow:none;margin:0}}
@@ -73,6 +71,62 @@ window.addEventListener('load',()=>document.querySelectorAll('.qr').forEach(el=>
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

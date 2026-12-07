@@ -1,15 +1,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roll Credits — Portrait Card Print</title>
@@ -29,7 +20,7 @@ html,body{margin:0;padding:0;background:#d7d7d7;font-family:Arial,Helvetica,sans
 .logo-img{position:absolute;display:block;z-index:2;background-image:var(--rc-logo);background-repeat:no-repeat;background-position:center;background-size:contain}
 .front-card .logo-img{width:2.05in;height:.99in;left:.225in;top:.13in}
 .front-card .title-panel{position:absolute;z-index:2;left:.18in;right:.18in;top:1.30in;bottom:.30in;display:flex;align-items:center;justify-content:center;padding:.10in;background:transparent;border:0;box-shadow:none}
-.movie-title{font-weight:950;text-transform:uppercase;text-align:center;font-size:23px;line-height:1.02;letter-spacing:.35px;color:#17131d;text-shadow:1px 1px 0 rgba(239,75,145,.95),0 0 2px rgba(255,255,255,.25);overflow-wrap:anywhere}
+.movie-title{font-weight:950;text-transform:uppercase;text-align:center;font-size:23px;line-height:1.02;letter-spacing:.35px;color:#17131d;text-shadow:1px 1px 0 rgba(239,75,145,.95),0 0 2px rgba(255,255,255,.25);overflow-wrap:normal;word-break:normal;hyphens:none}
 .card-number{position:absolute;right:.16in;bottom:.12in;font-size:6px;letter-spacing:1px;color:rgba(23,19,29,.72);z-index:5}
 .back-card .logo-img{width:1.20in;height:.58in;left:.65in;top:.16in}
 .back-title{position:absolute;z-index:2;top:.84in;left:.18in;right:.18in;text-align:center;color:#17131d;font-weight:950;text-transform:uppercase;font-size:12px;line-height:1.02;text-shadow:1px 1px 0 rgba(239,75,145,.85);max-height:.35in;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -39,9 +30,8 @@ html,body{margin:0;padding:0;background:#d7d7d7;font-family:Arial,Helvetica,sans
 .years{position:absolute;z-index:2;top:1.38in;left:.18in;right:.18in;height:.66in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.012in;text-align:center;color:#17131d;font-weight:950;text-shadow:1px 1px 0 rgba(239,75,145,.75);line-height:1}
 .year{font-size:32px;letter-spacing:.5px}.years.count-2 .year{font-size:24px}.years.count-3 .year{font-size:16px}.years.count-4 .year{font-size:12.5px}
 .scan-label{position:absolute;z-index:2;top:2.10in;left:.18in;right:.18in;text-align:center;color:#17131d;font-weight:950;font-size:9px;letter-spacing:1.7px}
-.qr{position:absolute;z-index:3;width:.90in;height:.90in;left:.80in;top:2.25in;background:#fff;padding:.035in;border:2px solid #17131d;border-radius:.045in;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 rgba(239,75,145,.9)}
+.qr{position:absolute;z-index:3;width:1.05in;height:1.05in;left:.725in;top:2.25in;background:#fff;padding:.035in;border:2px solid #17131d;border-radius:.045in;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 rgba(239,75,145,.9)}
 .qr canvas{display:block!important;width:100%!important;height:100%!important}.qr img{display:none!important}
-.scan-copy{position:absolute;z-index:3;left:.15in;right:.15in;bottom:.045in;text-align:center;font-size:5.2px;line-height:1.12;color:#17131d;font-weight:700}
 .card-placeholder{background:transparent;box-shadow:none}.card-placeholder:before{display:none}
 @media screen{.sheet{margin:14px auto;box-shadow:0 2px 16px rgba(0,0,0,.18)}}
 @media print{html,body{background:#fff}.controls{display:none!important}.sheet{box-shadow:none;margin:0}}
@@ -56,7 +46,7 @@ function logo(){return `<div class="logo-img" role="img" aria-label="Roll Credit
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function yearsMarkup(value){const years=String(value).split('/').map(x=>x.trim()).filter(Boolean);return `<div class="years count-${years.length}">${years.map(y=>`<div class="year">${esc(y)}</div>`).join('')}</div>`;}
 function front(c){return `<div class="card front-card">${logo()}<div class="title-panel"><div class="movie-title">${esc(c.title)}</div></div><div class="card-number">CARD ${c.card}</div></div>`;}
-function back(c){if(!c)return `<div class="card card-placeholder"></div>`;return `<div class="card back-card">${logo()}<div class="back-title">${esc(c.title)}</div><div class="release-label">RELEASE YEARS</div>${yearsMarkup(c.years)}<div class="scan-label">SCAN TO REVEAL</div><div class="qr" data-title="${esc(c.title)}"></div><div class="scan-copy">Scan for movie details • Original logo hand-painted by a local Cape Breton artist</div></div>`;}
+function back(c){if(!c)return `<div class="card card-placeholder"></div>`;return `<div class="card back-card">${logo()}<div class="back-title">${esc(c.title)}</div><div class="release-label">RELEASE YEARS</div>${yearsMarkup(c.years)}<div class="scan-label">SCAN TO REVEAL</div><div class="qr" data-title="${esc(c.title)}"></div></div>`;}
 function makeSheet(items,renderer,cls){return `<section class="sheet ${cls}">${items.map(renderer).join('')}</section>`;}
 let pages='';
 for(let i=0;i<cards.length;i+=9){
@@ -67,67 +57,22 @@ for(let i=0;i<cards.length;i+=9){
  pages+=makeSheet(backGroup,back,'back-sheet');
 }
 document.getElementById('app').innerHTML=pages;
+// Fit titles only when needed. Words may wrap at spaces, never in the middle of a word.
+function fitCardTitles(){
+ document.querySelectorAll('.movie-title,.back-title').forEach(el=>{
+  const baseSize=el.classList.contains('movie-title')?23:12;
+  let size=baseSize;
+  el.style.fontSize=size+'px';
+  while(size>8 && (el.scrollWidth>el.clientWidth+1 || el.scrollHeight>el.clientHeight+1)){
+   size-=0.5;
+   el.style.fontSize=size+'px';
+  }
+ });
+}
+fitCardTitles();
+window.addEventListener('load',fitCardTitles);
 window.addEventListener('load',()=>document.querySelectorAll('.qr').forEach(el=>{try{new QRCode(el,{text:base+encodeURIComponent(el.dataset.title),width:400,height:400,correctLevel:QRCode.CorrectLevel.H});}catch(e){el.textContent='QR';}}));
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body></html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

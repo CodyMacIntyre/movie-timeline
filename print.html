@@ -1,6 +1,7 @@
 
 
 
+
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roll Credits — Portrait Card Print</title>
@@ -19,8 +20,8 @@ html,body{margin:0;padding:0;background:#d7d7d7;font-family:Arial,Helvetica,sans
 .card:before{content:"";position:absolute;inset:.07in;border:.018in solid #ef4b91;border-radius:.08in;pointer-events:none;z-index:4;box-shadow:0 0 0 1px rgba(17,19,29,.45)}
 .logo-img{position:absolute;display:block;z-index:2;background-image:var(--rc-logo);background-repeat:no-repeat;background-position:center;background-size:contain}
 .front-card .logo-img{width:2.05in;height:.99in;left:.225in;top:.13in}
-.front-card .title-panel{position:absolute;z-index:2;left:.18in;right:.18in;top:1.30in;bottom:.30in;display:flex;align-items:center;justify-content:center;padding:.10in;background:transparent;border:0;box-shadow:none}
-.movie-title{font-weight:950;text-transform:uppercase;text-align:center;font-size:23px;line-height:1.02;letter-spacing:.35px;color:#17131d;text-shadow:1px 1px 0 rgba(239,75,145,.95),0 0 2px rgba(255,255,255,.25);overflow-wrap:normal;word-break:normal;hyphens:none}
+.front-card .title-panel{position:absolute;z-index:2;left:.18in;right:.18in;top:1.30in;bottom:.30in;display:flex;align-items:center;justify-content:center;padding:.10in;background:transparent;border:0;box-shadow:none;overflow:hidden}
+.movie-title{display:block;width:100%;max-width:100%;max-height:100%;font-weight:950;text-transform:uppercase;text-align:center;font-size:32px;line-height:1.06;letter-spacing:.35px;color:#17131d;text-shadow:1px 1px 0 rgba(239,75,145,.95),0 0 2px rgba(255,255,255,.25);white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;overflow:hidden}
 .card-number{position:absolute;right:.16in;bottom:.12in;font-size:6px;letter-spacing:1px;color:rgba(23,19,29,.72);z-index:5}
 .back-card .logo-img{width:1.20in;height:.58in;left:.65in;top:.16in}
 .back-title{position:absolute;z-index:2;top:.84in;left:.18in;right:.18in;text-align:center;color:#17131d;font-weight:950;text-transform:uppercase;font-size:12px;line-height:1.02;text-shadow:1px 1px 0 rgba(239,75,145,.85);max-height:.35in;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -60,10 +61,11 @@ document.getElementById('app').innerHTML=pages;
 // Fit titles only when needed. Words may wrap at spaces, never in the middle of a word.
 function fitCardTitles(){
  document.querySelectorAll('.movie-title,.back-title').forEach(el=>{
-  const baseSize=el.classList.contains('movie-title')?23:12;
+  const baseSize=el.classList.contains('movie-title')?32:12;
   let size=baseSize;
   el.style.fontSize=size+'px';
-  while(size>8 && (el.scrollWidth>el.clientWidth+1 || el.scrollHeight>el.clientHeight+1)){
+  const minSize=el.classList.contains('movie-title')?16:8;
+  while(size>minSize && (el.scrollWidth>el.clientWidth+1 || el.scrollHeight>el.clientHeight+1)){
    size-=0.5;
    el.style.fontSize=size+'px';
   }

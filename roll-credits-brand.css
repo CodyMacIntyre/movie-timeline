@@ -1,3 +1,10 @@
+
+
+
+
+
+
+
 /* Roll Credits website theme — matching the turquoise fabric cards and hand-painted logo. */
 :root{--rc-ink:#17131d;--rc-pink:#ef4b91;--rc-teal:#42b5ca;--rc-cream:#fff5e9}
 html{min-height:100%;background:#42b5ca}
@@ -33,3 +40,4 @@ input:focus{border-color:var(--rc-pink)!important;box-shadow:4px 4px 0 var(--rc-
 .boost-section{border:2px solid var(--rc-ink)!important;border-radius:10px!important;padding:15px!important;margin-top:20px!important;background:rgba(239,75,145,.12)!important}
 .boost{background:rgba(66,181,202,.35)!important;border:1px solid var(--rc-ink)!important;border-radius:8px!important;padding:10px!important;margin-bottom:8px!important;color:var(--rc-ink)!important}
 @media(max-width:600px){body{padding:18px 12px 34px!important}h1{min-height:120px}h1::before{height:112px;width:min(300px,90vw)}.movie-page{padding:16px!important}.movie-page h2{font-size:25px!important}.game-year{font-size:52px!important}}
+

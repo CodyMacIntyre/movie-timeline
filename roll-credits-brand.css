@@ -11,7 +11,10 @@ html{min-height:100%;background:#42b5ca}
 body{font-family:Arial,Helvetica,sans-serif!important;max-width:1000px!important;margin:0 auto!important;padding:26px 20px 48px!important;color:var(--rc-ink)!important;background-color:var(--rc-teal)!important;background-image:url("roll-credits-texture-hq.jpg")!important;background-size:648px 501px!important;background-repeat:repeat!important;background-position:center top!important}
 h1{font-size:0!important;line-height:0!important;text-align:center!important;margin:0 auto 8px!important;padding:0!important;min-height:145px}
 h1::before{content:"";display:block;width:min(360px,88vw);height:138px;margin:0 auto;background-image:url("roll-credits-logo.webp");background-repeat:no-repeat;background-position:center;background-size:contain;filter:drop-shadow(2px 3px 0 rgba(239,75,145,.75))}
-h1::after{content:none!important;display:none!important}
+h1::after {
+    content: none !important;
+    display: none !important;
+}
 .subtitle{text-align:center!important;color:var(--rc-ink)!important;font-size:13px!important;font-weight:900!important;letter-spacing:2px!important;text-transform:uppercase!important;margin:8px 0 22px!important;text-shadow:1px 1px 0 rgba(239,75,145,.8)}
 input{width:100%!important;box-sizing:border-box!important;padding:15px 17px!important;font-size:17px!important;border-radius:8px!important;border:2px solid var(--rc-ink)!important;margin-bottom:16px!important;background:rgba(255,250,244,.94)!important;color:var(--rc-ink)!important;box-shadow:4px 4px 0 var(--rc-pink)!important;outline:none!important}
 input:focus{border-color:var(--rc-pink)!important;box-shadow:4px 4px 0 var(--rc-ink)!important}
